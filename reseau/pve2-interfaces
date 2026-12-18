@@ -1,0 +1,44 @@
+auto lo
+iface lo inet loopback
+
+iface nic0 inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+	address 192.168.15.138/24
+	gateway 192.168.15.2
+	bridge-ports nic0
+	bridge-stp off
+	bridge-fd 0
+
+iface nic1 inet manual
+
+
+source /etc/network/interfaces.d/*
+
+auto vmbr2
+iface vmbr2 inet static
+    address 192.168.100.102/24
+    bridge-ports nic1
+    bridge-stp off
+    bridge-fd 0
+
+# Zone donnees Maison Breval
+auto ens38
+iface ens38 inet manual
+
+auto vmbr3
+iface vmbr3 inet manual
+    bridge-ports ens38
+    bridge-stp off
+    bridge-fd 0
+
+# Zone exposee Caisse Maison Breval
+auto ens39
+iface ens39 inet manual
+
+auto vmbr4
+iface vmbr4 inet manual
+    bridge-ports ens39
+    bridge-stp off
+    bridge-fd 0

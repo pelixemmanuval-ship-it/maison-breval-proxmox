@@ -1,0 +1,7 @@
+[OPTIONS]
+enable: 1
+policy_in: DROP
+policy_out: DROP
+
+[RULES]
+IN ACCEPT -i net0 -source 192.168.60.10 -dest 192.168.60.20 -p tcp -dport 3306

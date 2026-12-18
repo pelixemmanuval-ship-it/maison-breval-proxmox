@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*token*.json
+*credentials*.json
+*.vma.zst
+*.tar.zst
+__pycache__/
